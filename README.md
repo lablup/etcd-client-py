@@ -8,17 +8,17 @@ Python wrapper of [etcd_client](https://github.com/etcdv3/etcd-client) built wit
 ## Installation
 
 ```bash
-pip install etcd_client
+pip install etcd-client-py
 ```
 
 ## Basic usage
 
 ```python
-from etcd_client import EtcdClient
-etcd = EtcdClient(['http://127.0.0.1:2379'])
+from etcd_client import Client
+etcd = Client(['http://127.0.0.1:2379'])
 ```
 
-Actual connection establishment with Etcd's gRPC channel will be done when you call `EtcdClient.connect()`.
+Actual connection establishment with Etcd's gRPC channel will be done when you call `Client.connect()`.
 
 ```python
 async def main():
@@ -61,7 +61,7 @@ etcd = Client(["http://127.0.0.1:2379"], connect_options=connect_options)
 
 ### Working with key prefixes
 
-`EtcdCommunicator.get_prefix(prefix)` returns a list of key-value pairs matching the given prefix.
+`Communicator.get_prefix(prefix)` returns a list of key-value pairs matching the given prefix.
 
 ```python
 async def main():
@@ -87,10 +87,10 @@ The tokio runtime is automatically cleaned up when the last client context exits
 
 ```python
 import asyncio
-from etcd_client import EtcdClient
+from etcd_client import Client
 
 async def main():
-    etcd = EtcdClient(['http://127.0.0.1:2379'])
+    etcd = Client(['http://127.0.0.1:2379'])
     async with etcd.connect() as communicator:
         await communicator.put('testkey'.encode(), 'testvalue'.encode())
         value = await communicator.get('testkey'.encode())
@@ -113,7 +113,7 @@ cleanup_runtime()
 
 ## Operating with Etcd lock
 
-Just like `EtcdClient.connect()`, you can easily use etcd lock by calling `EtcdClient.with_lock(lock_opts)`.
+Just like `Client.connect()`, you can easily use etcd lock by calling `Client.with_lock(lock_opts)`.
 
 ```python
 async def first():
@@ -187,7 +187,7 @@ for task in done:
 
 ## Watch
 
-You can watch changes on a key with `EtcdCommunicator.watch(key)`.
+You can watch changes on a key with `Communicator.watch(key)`.
 
 ```python
 async def watch():
@@ -214,7 +214,7 @@ await asyncio.gather(watch(), update())
 
 ### Watch with prefix
 
-Watching changes on keys with a specific prefix can be done with `EtcdCommunicator.watch_prefix(key_prefix)`.
+Watching changes on keys with a specific prefix can be done with `Communicator.watch_prefix(key_prefix)`.
 
 ```python
 async def watch():
@@ -239,7 +239,7 @@ await asyncio.gather(watch(), update())
 
 ## Transaction
 
-You can run etcd transactions by calling `EtcdCommunicator.txn(txn)`.
+You can run etcd transactions by calling `Communicator.txn(txn)`.
 
 ### Constructing compares
 
