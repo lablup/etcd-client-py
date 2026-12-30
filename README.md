@@ -275,7 +275,7 @@ async with etcd.connect() as communicator:
 ### Prerequisites
 
 * The Rust development environment (2021 edition or later) using [`rustup`](https://rustup.rs/) or your package manager
-* The Python development environment (3.10 or later) using [`pyenv`](https://github.com/pyenv/pyenv#installation) or your package manager
+* The Python development environment (3.11 or later) using [`pyenv`](https://github.com/pyenv/pyenv#installation) or your package manager
 
 ### Build instructions
 
