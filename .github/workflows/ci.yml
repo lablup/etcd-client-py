@@ -24,7 +24,7 @@ jobs:
     runs-on: ${{ matrix.platform.os }}
     steps:
     - name: Checkout the revision
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         submodules: recursive
         fetch-depth: 0  # Required to fetch submodule commits on non-default branches
@@ -74,7 +74,7 @@ jobs:
     runs-on: ${{ matrix.platform.os }}
     steps:
       - name: Checkout the revision
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           submodules: recursive
           fetch-depth: 0
@@ -94,7 +94,7 @@ jobs:
           target: ${{ matrix.platform.arch }}
           rust-toolchain: stable
       - name: Upload artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: wheels-${{ matrix.manylinux }}-${{ matrix.platform.arch }}-${{ matrix.python-version }}
           path: dist
@@ -114,7 +114,7 @@ jobs:
     runs-on: ${{ matrix.platform.os }}
     steps:
       - name: Checkout the revision
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           submodules: recursive
           fetch-depth: 0
@@ -134,7 +134,7 @@ jobs:
           target: ${{ matrix.platform.arch }}
           rust-toolchain: stable
       - name: Upload artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: wheels-${{ matrix.manylinux }}-${{ matrix.platform.arch }}-${{ matrix.python-version }}
           path: dist
@@ -149,7 +149,7 @@ jobs:
         python-version: ["3.11", "3.12", "3.13", "3.14"]
     steps:
       - name: Checkout the revision
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           submodules: recursive
           fetch-depth: 0
@@ -167,7 +167,7 @@ jobs:
           command: build
           args: --release -o dist --target universal2-apple-darwin -i python${{ matrix.python-version }}
       - name: Upload artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: wheels-macos-universal2-${{ matrix.python-version }}
           path: dist/*
@@ -182,7 +182,7 @@ jobs:
         python-version: ["3.14t"]
     steps:
       - name: Checkout the revision
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           submodules: recursive
           fetch-depth: 0
@@ -200,7 +200,7 @@ jobs:
           command: build
           args: --release -o dist --target universal2-apple-darwin -i python${{ matrix.python-version }}
       - name: Upload artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: wheels-macos-universal2-${{ matrix.python-version }}
           path: dist/*
@@ -211,12 +211,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout the revision
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           submodules: recursive
           fetch-depth: 0
       - name: Set up Python as Runtime
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.13"
       - name: Build the source distribution
@@ -225,7 +225,7 @@ jobs:
           pip install -U build
           python -m build --sdist
       - name: Upload artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: wheels-src
           path: dist
@@ -238,7 +238,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Download artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: wheels-*
           path: dist
